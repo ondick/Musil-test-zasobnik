@@ -1,3 +1,7 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class Zasobnik {
     private Misto[] zasobnik;
     private int top;
@@ -66,22 +70,18 @@ public class Zasobnik {
         System.out.println("Prumerna delka pobytu: "+prumernaDelka);
     }
 
-    public String vypisDoSouboru(){
+    public void vypisDoSouboru() throws IOException {
         if(jePrazdny()){
             System.err.println("Je prazdny");
         }
-        for (int i = top; i >=0; i--) {
-            return zasobnik[i].getNazev()+"; "+zasobnik[i].getKontinent()+"; "+zasobnik[i].getPobytVeDnech();
+        try(BufferedWriter bw = new BufferedWriter(new FileWriter("cesty.txt"))){
+            for (int i = top; i >=0; i--){
+                bw.write(zasobnik[i].naRadek());
+                bw.newLine();
+            }
+        }catch(IOException e){
+            System.err.println(e);
         }
-        return "kokote";
-    }
-    public boolean maDalsi(){
-        if(jePrazdny()){
-            System.err.println("Je prazdny");
-        }
-        for (int i = top; i >=0; i--) {
-            return true;
-        }
-        return false;
+
     }
 }

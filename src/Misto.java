@@ -41,4 +41,7 @@ public class Misto {
                 ", pobytVeDnech=" + pobytVeDnech +
                 '}';
     }
+    public String naRadek(){
+        return nazev+"; "+kontinent+"; "+pobytVeDnech;
+    }
 }

@@ -52,12 +52,8 @@ public class Main {
                     zasobnik.prumernaDelka();
                     break;
                 case 6:
-
-                    try(BufferedWriter bw = new BufferedWriter(new FileWriter("cesty.txt"))){
-                        while(zasobnik.maDalsi()){
-                            bw.write(zasobnik.vypisDoSouboru());
-                        }
-                    }
+                    zasobnik.vypisDoSouboru();
+                    System.out.println("Vypsano do suboru");
                     break;
                 case 0:
                     System.out.println("Program se ukoncuje :(");
